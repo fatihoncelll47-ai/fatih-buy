@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FATİH BUY | Mağaza</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101116;color:white;font-family:Arial}
+header{background:#1b1c22;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;color:#f5c45e;font-weight:bold}
+button{border:0;border-radius:8px;padding:12px;background:#f5c45e;color:#171717;font-weight:bold}
+.hero{padding:25px;background:linear-gradient(120deg,#30223c,#12131a)}
+.hero h1{font-size:27px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.product{background:#202127;padding:15px;border-radius:13px;text-align:center}
+.product .icon{font-size:43px}
+.product button{width:100%;margin-top:10px}
+section h2{padding:0 15px}
+.panel{margin:15px;padding:17px;background:#202127;border-radius:13px}
+input{width:100%;padding:13px;margin:7px 0 15px;border-radius:8px;border:1px solid #555;background:#111;color:white}
+.item{padding:10px 0;border-bottom:1px solid #444}
+.total{font-size:20px;color:#f5c45e;font-weight:bold}
+.small{color:#aaa;font-size:12px}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">FATİH BUY</div>
+<button onclick="sepetGoster()">🛒 Sepet (<span id="adet">0</span>)</button>
+</header>
+
+<div class="hero">
+<h1>OYUN MAĞAZASI</h1>
+<p>Favori oyununu seç, paketini sepete ekle!</p>
+</div>
+
+<h2>🎮 PUBG MOBILE UC</h2>
+<div class="products">
+<div class="product"><div class="icon">🎯</div><b>60 UC</b><p>Örnek fiyat: 49 TL</p><button onclick="ekle('60 UC',49)">Sepete ekle</button></div>
+<div class="product"><div class="icon">🎯</div><b>325 UC</b><p>Örnek fiyat: 199 TL</p><button onclick="ekle('325 UC',199)">Sepete ekle</button></div>
+<div class="product"><div class="icon">🎯</div><b>660 UC</b><p>Örnek fiyat: 399 TL</p><button onclick="ekle('660 UC',399)">Sepete ekle</button></div>
+<div class="product"><div class="icon">🎯</div><b>1800 UC</b><p>Örnek fiyat: 999 TL</p><button onclick="ekle('1800 UC',999)">Sepete ekle</button></div>
+</div>
+
+<h2>🔥 FREE FIRE ELMAS</h2>
+<div class="products">
+<div class="product"><div class="icon">💎</div><b>100 Elmas</b><p>Örnek fiyat: 39 TL</p><button onclick="ekle('100 Elmas',39)">Sepete ekle</button></div>
+<div class="product"><div class="icon">💎</div><b>310 Elmas</b><p>Örnek fiyat: 99 TL</p><button onclick="ekle('310 Elmas',99)">Sepete ekle</button></div>
+</div>
+
+<section id="sepet" class="panel">
+<h2>🛒 Sepetim</h2>
+<div id="liste">Sepetin boş.</div>
+<p class="total">Toplam: <span id="toplam">0</span> TL</p>
+</section>
+
+<section class="panel">
+<h2>📦 Sipariş Bilgileri</h2>
+<label>Adın</label>
+<input id="isim" placeholder="Adını yaz">
+<label>İletişim e-posta adresin</label>
+<input id="email" type="email" placeholder="E-posta adresin">
+<label>Oyuncu ID</label>
+<input id="oyuncu" placeholder="Oyuncu ID (gerekiyorsa)">
+<p class="small">Bu sayfa demo amaçlıdır. Gerçek ödeme veya ürün teslimatı yapılmaz.</p>
+<button style="width:100%" onclick="siparis()">Demo sipariş oluştur</button>
+<div id="sonuc"></div>
+</section>
+
+<footer>FATİH BUY © 2026</footer>
+
+<script>
+let sepet=[];
+function ekle(ad,fiyat){
+sepet.push({ad,fiyat});
+guncelle();
+alert(ad+' sepete eklendi!');
+}
+function guncelle(){
+document.getElementById('adet').innerText=sepet.length;
+document.getElementById('liste').innerHTML=sepet.length?
+sepet.map((x,i)=>'<div class="item">'+x.ad+' - '+x.fiyat+' TL <button onclick="sil('+i+')">Sil</button></div>').join(''):
+'Sepetin boş.';
+document.getElementById('toplam').innerText=sepet.reduce((s,x)=>s+x.fiyat,0);
+}
+function sil(i){sepet.splice(i,1);guncelle();}
+function sepetGoster(){
+document.getElementById('sepet').scrollIntoView({behavior:'smooth'});
+}
+function siparis(){
+let isim=document.getElementById('isim').value.trim();
+let email=document.getElementById('email').value.trim();
+if(!isim||!email||!email.includes('@')||!sepet.length){
+alert('Ad, geçerli e-posta ve ürün seçimi gerekli.');
+return;
+}
+let no='FB-'+Date.now().toString().slice(-8);
+document.getElementById('sonuc').innerHTML=
+'<h3>Demo sipariş oluşturuldu!</h3><p>Sipariş numaran: <b>'+no+'</b></p><p>Toplam: '+sepet.reduce((s,x)=>s+x.fiyat,0)+' TL</p><p>Gerçek ödeme ve teslimat yapılmamıştır.</p>';
+}
+</script>
+</body>
+</html>
