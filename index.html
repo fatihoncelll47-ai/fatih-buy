@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FATİH BUY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101116;color:white;font-family:Arial,sans-serif}
+header{background:#191a20;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#f5c45e}
+nav{padding:14px;display:flex;gap:20px;overflow:auto;background:#202127}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+.hero{padding:35px 20px;background:linear-gradient(130deg,#28202e,#12131a)}
+.hero h1{font-size:30px}
+.hero p{color:#ccc}
+.search{width:100%;padding:14px;border:0;border-radius:9px;margin:15px 0}
+h2{padding:0 18px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px}
+.game{background:#202127;padding:15px;border-radius:13px;text-align:center}
+.game .emoji{font-size:48px}
+.game h3{margin:10px 0}
+.game button{background:#f5c45e;color:#171717;border:0;border-radius:7px;padding:11px;width:100%;font-weight:bold}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FATİH BUY</div>
+<div>🛒 Sepet</div>
+</header>
+<nav>
+<a href="#">Ana Sayfa</a>
+<a href="#oyunlar">Oyunlar</a>
+<a href="#hakkimizda">Hakkımızda</a>
+<a href="#iletisim">İletişim</a>
+</nav>
+<section class="hero">
+<h1>OYUN DÜNYASINA HOŞ GELDİN!</h1>
+<p>Favori oyununu seç, paketleri keşfet.</p>
+<input class="search" id="search" placeholder="Oyun ara..." oninput="ara()">
+</section>
+<h2>🎮 Popüler Oyunlar</h2>
+<section class="games" id="oyunlar">
+<div class="game"><div class="emoji">🎯</div><h3>PUBG Mobile</h3><p>UC Paketleri</p><button onclick="sec('PUBG Mobile')">İncele</button></div>
+<div class="game"><div class="emoji">🔥</div><h3>Free Fire</h3><p>Elmas Paketleri</p><button onclick="sec('Free Fire')">İncele</button></div>
+<div class="game"><div class="emoji">⚔️</div><h3>Mobile Legends</h3><p>Elmas Paketleri</p><button onclick="sec('Mobile Legends')">İncele</button></div>
+<div class="game"><div class="emoji">🎮</div><h3>Diğer Oyunlar</h3><p>Yakında</p><button onclick="sec('Diğer Oyunlar')">İncele</button></div>
+</section>
+<footer id="hakkimizda">
+<h3>FATİH BUY</h3>
+<p>Oyun alışverişinin yeni adresi.</p>
+<p id="iletisim">İletişim: Yakında</p>
+<p>© 2026 FATİH BUY</p>
+</footer>
+<script>
+function sec(oyun){alert(oyun+' seçildi! Paketler yakında eklenecek.');}
+function ara(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.game').forEach(g=>{
+g.style.display=g.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
